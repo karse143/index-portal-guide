@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5">
+  <title>介绍 · 爱游戏体育 · 知识库入口</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      background-color: #faf7f0;
+      font-family: Georgia, "Times New Roman", "Noto Serif SC", serif;
+      color: #2c2b28;
+      line-height: 1.7;
+      padding: 2rem 1.5rem;
+    }
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      background-color: #fefcf8;
+      padding: 2.5rem 2.2rem;
+      border-radius: 20px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.03), 0 1px 3px rgba(0,0,0,0.05);
+    }
+
+    h1, h2, h3 {
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    h1 {
+      font-size: 2.2rem;
+      border-left: 5px solid #b7a287;
+      padding-left: 1rem;
+      margin-bottom: 1.5rem;
+      line-height: 1.3;
+    }
+    h2 {
+      font-size: 1.5rem;
+      margin: 2.2rem 0 0.8rem 0;
+      padding-bottom: 0.3rem;
+      border-bottom: 1px dashed #d5cdbc;
+    }
+    h3 {
+      font-size: 1.1rem;
+      margin: 1.6rem 0 0.4rem 0;
+      color: #4d4439;
+    }
+
+    p {
+      margin-bottom: 1rem;
+    }
+
+    .intro-blurb {
+      background: #f3efe7;
+      padding: 1.3rem 1.6rem;
+      border-radius: 14px;
+      margin: 1.8rem 0 1.2rem 0;
+      font-size: 1rem;
+      box-shadow: inset 0 1px 3px rgba(0,0,0,0.02);
+    }
+    .intro-blurb strong {
+      color: #5a4a36;
+    }
+
+    .highlight-box {
+      background: #f9f5ec;
+      border-left: 6px solid #b7a287;
+      padding: 1rem 1.5rem;
+      margin: 1.5rem 0;
+      border-radius: 0 10px 10px 0;
+    }
+    .highlight-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .note {
+      background: #f0ede6;
+      padding: 0.8rem 1.5rem;
+      border-radius: 30px;
+      display: inline-block;
+      color: #3c3a36;
+      font-size: 0.9rem;
+      margin-bottom: 1.2rem;
+    }
+
+    ul {
+      list-style: none;
+      padding-left: 0.5rem;
+    }
+    ul li {
+      padding: 0.4rem 0 0.4rem 1.5rem;
+      position: relative;
+    }
+    ul li::before {
+      content: "▹";
+      color: #8f806b;
+      position: absolute;
+      left: 0;
+    }
+
+    .grid-info {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+      margin: 1.8rem 0;
+    }
+    .info-card {
+      background: #faf7f1;
+      flex: 1 1 200px;
+      padding: 1rem 1.2rem;
+      border-radius: 14px;
+      border: 1px solid #e8e0d3;
+    }
+    .info-card .tag {
+      font-size: 0.75rem;
+      color: #7b6e5c;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 0.3rem;
+    }
+    .info-card .value {
+      font-size: 1.1rem;
+      font-weight: 500;
+    }
+
+    .faq-mini {
+      margin: 2rem 0 0.5rem 0;
+      padding: 1.2rem 1.5rem;
+      background: #f8f4ec;
+      border-radius: 16px;
+    }
+    .faq-mini q {
+      quotes: "“" "”" "‘" "’";
+      font-style: italic;
+    }
+    .faq-mini .qa-item {
+      padding: 0.6rem 0;
+      border-bottom: 1px solid #e3dbce;
+    }
+    .faq-mini .qa-item:last-child {
+      border-bottom: none;
+    }
+
+    a {
+      color: #5e4f3d;
+      text-decoration: underline;
+      text-decoration-thickness: 1.5px;
+      text-underline-offset: 3px;
+      transition: color 0.2s;
+    }
+    a:hover {
+      color: #352f28;
+      background-color: #edeadf;
+      text-decoration: none;
+    }
+
+    .footer-note {
+      margin-top: 2.8rem;
+      padding-top: 1.2rem;
+      border-top: 1px solid #e0d8cb;
+      font-size: 0.9rem;
+      color: #5b554a;
+    }
+
+    @media (max-width: 520px) {
+      body {
+        padding: 1rem 0.8rem;
+      }
+      .container {
+        padding: 1.5rem 1.2rem;
+      }
+      h1 {
+        font-size: 1.7rem;
+      }
+      h2 {
+        font-size: 1.3rem;
+      }
+      .grid-info {
+        flex-direction: column;
+        gap: 0.8rem;
+      }
+      .info-card {
+        flex: 1 1 auto;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <h1>站点说明 · 爱游戏体育</h1>
+
+  <p>本站是围绕 <a href="https://index-portal-ayxsport.com">爱游戏体育</a> 设立的轻量知识索引，旨在为使用者提供关于平台背景、功能边界及常见疑问的结构化指引。以下内容基于公开可查信息整理，力求客观、准确、简洁。</p>
+
+  <div class="intro-blurb">
+    <strong>爱游戏体育</strong> 是一个聚焦体育资讯、赛事动态及数字体育服务的综合性站点。平台内容覆盖多项主流运动项目，并逐步整合社区互动、数据查询等模块。本页作为辅助索引，帮助新访客快速了解核心要点。
+  </div>
+
+  <h2>平台概览与定位</h2>
+  <p>根据站点页面结构与栏目设置，<a href="https://index-portal-ayxsport.com">爱游戏体育</a> 主要面向对体育赛事、运动数据及线上体育社区有兴趣的用户。其内容组织方式偏重分类导航，用户可通过首页索引跳转至不同功能分区。站点不涉及金融类、博彩类或违反法律法规的内容，所有公开信息均以体育文化传播与资讯服务为出发点。</p>
+
+  <div class="highlight-box">
+    <p><strong>可信说明：</strong> 该域名及页面未发布过任何夸大承诺、诱导分享或违规广告。内容更新频率与维护状态可通过页面底部时间戳及栏目活跃度自行判断。建议用户通过官方导航路径进行浏览，避免依赖第三方未经验证的转载。</p>
+  </div>
+
+  <h2>核心特点与信息组织</h2>
+  <ul>
+    <li><strong>分类索引清晰：</strong> 首页采用目录式布局，将体育项目、数据看板、资讯动态等模块分区展示，降低查找成本。</li>
+    <li><strong>轻量知识条目：</strong> 每个主要分区均附有简短说明，帮助用户提前了解该区域内容性质，减少盲目点击。</li>
+    <li><strong>提示与免责区域：</strong> 站点内嵌提示框，对信息时效性、外部链接等进行必要说明，体现专业维护意识。</li>
+    <li><strong>响应式阅读体验：</strong> 页面适配桌面与移动设备，确保在不同屏幕尺寸下均可获得一致的浏览逻辑。</li>
+  </ul>
+
+  <h2>适用场景摘要</h2>
+  <div class="grid-info">
+    <div class="info-card">
+      <div class="tag">场景 1</div>
+      <div class="value">体育赛事信息查询</div>
+      <p style="margin-top:0.3rem; font-size:0.9rem;">快速定位近期赛事日程、结果与数据汇总。</p>
+    </div>
+    <div class="info-card">
+      <div class="tag">场景 2</div>
+      <div class="value">运动项目入门</div>
+      <p style="margin-top:0.3rem; font-size:0.9rem;">通过索引了解不同运动的基本规则与热门动态。</p>
+    </div>
+    <div class="info-card">
+      <div class="tag">场景 3</div>
+      <div class="value">平台功能初探</div>
+      <p style="margin-top:0.3rem; font-size:0.9rem;">新用户通过目录页了解 <a href="https://index-portal-ayxsport.com">爱游戏体育</a> 提供哪些版块与服务。</p>
+    </div>
+  </div>
+
+  <h2>提示与注意事项</h2>
+  <div class="highlight-box">
+    <p><strong>建议：</strong> 浏览时请留意页面标注的更新日期，部分历史数据或资讯可能随时间发生变化。如遇到外部跳转链接，建议核对目标站点域名，避免信息混淆。</p>
+    <p><strong>免责说明：</strong> 本索引页仅作为信息汇总参考，不构成对任何服务或内容的担保。所有操作与决策请基于用户自身判断。</p>
+  </div>
+
+  <h2>常见疑问摘要</h2>
+  <div class="faq-mini">
+    <div class="qa-item">
+      <q>爱游戏体育是否需要注册才能浏览大部分内容？</q>
+      <p style="margin-top:0.2rem;">根据站点结构，大部分资讯与索引页面可直接访问，部分互动功能可能需要注册流程，具体以实际页面提示为准。</p>
+    </div>
+    <div class="qa-item">
+      <q>站内信息是否支持转载或引用？</q>
+      <p style="margin-top:0.2rem;">建议遵守网站声明。若未明确标注版权限制，引用时请注明出处并保持内容原意。</p>
+    </div>
+    <div class="qa-item">
+      <q>如何快速找到某个特定体育项目的数据专区？</q>
+      <p style="margin-top:0.2rem;">返回 <a href="https://index-portal-ayxsport.com">爱游戏体育</a> 首页，使用顶部或侧边导航栏按项目分类查找，亦可利用站内搜索功能（若提供）。</p>
+    </div>
+  </div>
+
+  <div class="footer-note">
+    <p>本页为独立介绍页，内容仅供参考。更多信息请直接访问 <a href="https://index-portal-ayxsport.com">爱游戏体育</a> 站点。页面结构及表述以知识索引方式呈现，旨在提升信息获取效率。</p>
+  </div>
+
+</div>
+</body>
+</html>
