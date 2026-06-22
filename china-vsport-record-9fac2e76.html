@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.3">
+    <title>v体育 · 更贴近生活的运动信息站点</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Helvetica, Arial, sans-serif;
+            background: linear-gradient(145deg, #fde9d2 0%, #f7d9b0 70%, #f0ca94 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 2rem 1.2rem 3rem;
+            color: #3e2c1c;
+        }
+
+        /* 主容器 – 暖白卡片式布局，让内容呼吸 */
+        .page-wrapper {
+            max-width: 1000px;
+            width: 100%;
+        }
+
+        /* 所有内容卡片 – 圆润柔和，阴影轻透 */
+        .card {
+            background-color: #fffaf3;
+            border-radius: 32px;
+            padding: 2.8rem 2.2rem;
+            margin-bottom: 2.8rem;
+            box-shadow: 0 10px 28px rgba(110, 70, 30, 0.07), 0 4px 12px rgba(180, 130, 70, 0.05);
+            backdrop-filter: blur(1px);
+            transition: box-shadow 0.25s;
+        }
+
+        .card:hover {
+            box-shadow: 0 12px 32px rgba(120, 80, 40, 0.10);
+        }
+
+        /* Hero 区域 – 加一点温度感 */
+        .hero {
+            text-align: center;
+            padding: 3.2rem 2rem 2.8rem;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 600;
+            letter-spacing: 0.01em;
+            background: linear-gradient(135deg, #9f6e3f, #7a532f);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 0.7rem;
+            line-height: 1.2;
+        }
+
+        .hero .subhead {
+            font-size: 1.25rem;
+            color: #6f5238;
+            max-width: 520px;
+            margin: 0.8rem auto 1.6rem;
+            font-weight: 400;
+            background: rgba(250, 235, 215, 0.5);
+            display: inline-block;
+            padding: 0.4rem 1.4rem;
+            border-radius: 50px;
+        }
+
+        .hero p {
+            font-size: 1rem;
+            color: #5c412b;
+            max-width: 660px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+
+        .hero .mild-link {
+            margin-top: 2.2rem;
+        }
+
+        /* 特性/优势区 – 两列网格 */
+        .features-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem 1.8rem;
+            margin-top: 0.8rem;
+        }
+
+        .feature-item {
+            background: #fcf6ec;
+            border-radius: 24px;
+            padding: 1.6rem 1.6rem 1.8rem;
+            box-shadow: inset 0 1px 2px rgba(255,247,235,0.8), 0 4px 10px rgba(120, 80, 40, 0.04);
+        }
+
+        .feature-item h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #7a5e3e;
+            margin-bottom: 0.7rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .feature-item h3::before {
+            content: "·";
+            font-size: 2rem;
+            line-height: 1;
+            color: #b38954;
+            margin-right: 2px;
+        }
+
+        .feature-item p {
+            font-size: 0.95rem;
+            line-height: 1.65;
+            color: #4e3824;
+        }
+
+        /* 说明区 – 一段更舒展的叙述 */
+        .info-section {
+            background: #fff9f0;
+            border-radius: 32px;
+            padding: 2.6rem 2.4rem;
+            margin-bottom: 2.8rem;
+            box-shadow: 0 8px 20px rgba(100, 70, 35, 0.06);
+        }
+
+        .info-section h2 {
+            font-size: 1.6rem;
+            font-weight: 500;
+            color: #7a532f;
+            margin-bottom: 1.2rem;
+            border-bottom: 2px solid #ecdcc9;
+            padding-bottom: 0.5rem;
+        }
+
+        .info-section p {
+            margin-bottom: 1.2rem;
+            line-height: 1.75;
+            font-size: 1rem;
+        }
+
+        .info-section a {
+            color: #9f6e3f;
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1px solid transparent;
+            transition: border 0.2s;
+        }
+
+        .info-section a:hover {
+            border-bottom: 1px solid #b38954;
+        }
+
+        /* FAQ 摘要 – 紧凑温和 */
+        .faq-summary {
+            background: #fffaf3;
+            border-radius: 32px;
+            padding: 2rem 2.2rem;
+            margin-bottom: 2.4rem;
+        }
+
+        .faq-summary h2 {
+            font-size: 1.4rem;
+            font-weight: 500;
+            color: #6f4e2e;
+            margin-bottom: 1.2rem;
+        }
+
+        .faq-item {
+            padding: 0.8rem 0;
+            border-bottom: 1px solid #efe3d3;
+        }
+
+        .faq-item:last-of-type {
+            border-bottom: none;
+        }
+
+        .faq-question {
+            font-weight: 500;
+            color: #7a5e3e;
+            font-size: 1rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .faq-answer {
+            font-size: 0.93rem;
+            color: #4f3a28;
+            line-height: 1.6;
+            padding-left: 0.2rem;
+        }
+
+        .faq-answer a {
+            color: #8b653e;
+            text-decoration: none;
+            border-bottom: 1px dotted #cbb196;
+        }
+
+        .faq-answer a:hover {
+            border-bottom: 1px solid #9f6e3f;
+        }
+
+        /* 底部链接区域 – 干净 */
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.2rem 2.5rem;
+            padding: 1rem 0 0.2rem;
+            margin-top: 0.8rem;
+            font-size: 0.95rem;
+        }
+
+        .footer-links a {
+            color: #6f4e2e;
+            text-decoration: none;
+            background: #f9efe1;
+            padding: 0.4rem 1rem;
+            border-radius: 40px;
+            font-weight: 450;
+            transition: background 0.2s, color 0.1s;
+            border: 1px solid #e9daca;
+        }
+
+        .footer-links a:hover {
+            background: #ebdccb;
+            color: #3f2b19;
+        }
+
+        .footer-note {
+            text-align: center;
+            margin-top: 1.4rem;
+            font-size: 0.85rem;
+            color: #7c6246;
+            opacity: 0.7;
+        }
+
+        /* 响应式 */
+        @media (max-width: 640px) {
+            body {
+                padding: 1.2rem 0.8rem 2rem;
+            }
+            .card,
+            .info-section,
+            .faq-summary {
+                padding: 1.8rem 1.2rem;
+            }
+            .hero h1 {
+                font-size: 2.1rem;
+            }
+            .features-grid {
+                grid-template-columns: 1fr;
+                gap: 1.4rem;
+            }
+            .hero .subhead {
+                font-size: 1rem;
+            }
+            .footer-links {
+                gap: 0.8rem 1.2rem;
+            }
+            .footer-links a {
+                padding: 0.3rem 0.9rem;
+                font-size: 0.9rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            .info-section h2 {
+                font-size: 1.3rem;
+            }
+            .faq-summary h2 {
+                font-size: 1.2rem;
+            }
+        }
+
+        /* 极小屏幕 – 字体舒服 */
+        @media (max-width: 360px) {
+            .card,
+            .info-section,
+            .faq-summary {
+                padding: 1.2rem 0.8rem;
+            }
+        }
+
+        /* 点缀 */
+        .soft-highlight {
+            background: #f3e5d2;
+            border-radius: 12px;
+            padding: 0.1rem 0.5rem;
+            color: #5b4028;
+        }
+
+        hr {
+            border: 0;
+            height: 1px;
+            background: linear-gradient(to right, transparent, #dccbb8, transparent);
+            margin: 1rem 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="page-wrapper">
+
+        <!-- HERO 区 -->
+        <div class="card hero">
+            <h1>v体育 · 运动信息自然聚合</h1>
+            <div class="subhead">资讯 · 赛事 · 日常</div>
+            <p>
+                <a href="https://china-vsport.com" class="mild-link" style="text-decoration: none; background: #ead7c0; padding: 0.2rem 1rem; border-radius: 30px; color: #3f2b19; font-weight: 500; display: inline-block; margin-top: 0.2rem;">v体育</a> 
+                是一个专注提供运动赛事资讯、活动信息与轻量数据的站点。我们持续整理来自公开渠道的体育内容，帮助不同兴趣方向的朋友更快找到自己关心的运动动态。
+            </p>
+            <p style="margin-top: 1.2rem; font-size: 0.95rem; color: #634b32;">
+                无论你关注足球、篮球，还是骑行、户外，这里都有一份安静的索引。
+            </p>
+        </div>
+
+        <!-- 优势区：四个特点卡片 -->
+        <div class="card" style="padding-bottom: 2rem;">
+            <h2 style="font-size: 1.5rem; font-weight: 500; color: #6f4e2e; margin-bottom: 0.8rem; letter-spacing: 0.3px;">为什么选择了解<span style="background: #f5e3ce; padding: 0.1rem 0.6rem; border-radius: 30px;">v体育</span></h2>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <h3>信息来源可溯</h3>
+                    <p>聚合来自各大公开体育媒体、联赛官方及可靠信源的内容，每一条资讯都保留原始出处，方便你进一步核实。</p>
+                </div>
+                <div class="feature-item">
+                    <h3>无过度商业化</h3>
+                    <p>页面保持简洁干净，不设置弹窗广告或诱导分享，把注意力还给运动本身。我们希望提供一种舒适的浏览节奏。</p>
+                </div>
+                <div class="feature-item">
+                    <h3>覆盖项目较广</h3>
+                    <p>从团队球类到个人竞速，从热门联赛到区域赛事，<a href="https://china-vsport.com" style="color:#7a5e3e;text-decoration:underline;text-underline-offset:2px;">v体育</a> 努力拓宽内容边界，让不同运动爱好者都能找到感兴趣的信息。</p>
+                </div>
+                <div class="feature-item">
+                    <h3>持续更新与整理</h3>
+                    <p>站点内容保持日常更新，并阶段性地做赛事预告、复盘摘要，而非简单堆叠链接。帮助节约筛选时间。</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 说明区：从站点介绍与可信说明的角度 -->
+        <div class="info-section">
+            <h2>关于 v体育 的定位与原则</h2>
+            <p>
+                <strong>v体育（china-vsport.com）</strong> 并非官方体育机构，也不是博彩或预测类网站。我们更像一个信息走廊：把散落在各处的赛事信息、运动文化内容、运动员动态等，以清晰的方式汇聚在一起。所有内容均基于合理引用与整理，不夸大、不虚构。
+            </p>
+            <p>
+                在信息呈现上，我们坚持克制的态度。不渲染情绪，不发布未经核实的赛果，页面中所引用的数据均来自可查证的公开来源。如果你在 <a href="https://china-vsport.com">v体育</a> 中发现任何存疑的内容，欢迎通过页面反馈渠道告知，我们会尽快核实与调整。
+            </p>
+            <p>
+                另外，我们特别注重不同运动项目的均衡曝光。不论是大众熟知的足球、篮球，还是相对小众的攀岩、飞盘、橄榄球，只要具备稳定的公开信息源，都有机会被收录。站点不会因为商业因素而倾斜报道方向。
+            </p>
+            <p>
+                简而言之，<a href="https://china-vsport.com" style="font-weight:600;">v体育</a> 的初衷是降低运动信息的获取门槛，用更安静的页面、更清晰的分类，陪伴每一位对运动感兴趣的朋友。
+            </p>
+        </div>
+
+        <!-- FAQ 摘要 -->
+        <div class="faq-summary">
+            <h2>常见想法 · 简要回答</h2>
+            <div class="faq-item">
+                <div class="faq-question">v体育 的内容更新频率如何？</div>
+                <div class="faq-answer">目前保持每日更新，重点赛事期间会增加快讯摘要。所有内容均有人工筛选与编排，避免机器简单搬运。</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">我可以提交我关注的运动项目吗？</div>
+                <div class="faq-answer">当然。站点设有建议入口，你可以告知希望增加的运动类型或赛事，编辑会评估公开信息源后酌情添加。这也是 <a href="https://china-vsport.com">v体育</a> 持续丰富内容的方式之一。</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">站点是否包含付费内容或会员？</div>
+                <div class="faq-answer">目前没有。v体育 的所有页面和资讯均为免费浏览。未来如果有任何调整，会提前以明显方式告知。</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">移动端浏览体验如何？</div>
+                <div class="faq-answer">本站采用响应式设计，无论手机还是平板都可以获得舒适的阅读体验。我们特别优化了字体大小与卡片间距，减轻阅读负担。</div>
+            </div>
+        </div>
+
+        <!-- 底部链接区 -->
+        <div class="footer-links">
+            <a href="https://china-vsport.com">v体育</a>
+            <a href="#">赛事索引</a>
+            <a href="#">运动项目</a>
+            <a href="#">关于本站</a>
+            <a href="#">建议反馈</a>
+        </div>
+        <div class="footer-note">
+            © 2025 china-vsport.com · 内容仅供参考，不构成任何建议。
+        </div>
+    </div>
+</body>
+</html>
